@@ -1,6 +1,6 @@
 /* Bonita: Clean Sweep — offline-first service worker */
 
-const CACHE_NAME = 'bonita-clean-sweep-v6';
+const CACHE_NAME = 'bonita-clean-sweep-v7';
 
 const APP_SHELL = [
   './',

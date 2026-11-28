@@ -1,6 +1,6 @@
 {
   "name": "Bonita: Clean Sweep",
-  "short_name": "Bonita: Clean Sweep",
+  "short_name": "Clean Sweep",
   "description": "Спаси Боню от роботов-пылесосов и наведи чистоту в доме.",
   "lang": "ru",
   "start_url": "./index.html",
