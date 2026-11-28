@@ -1,6 +1,6 @@
 /* Bonita: Clean Sweep — offline-first service worker */
 
-const CACHE_NAME = 'bonita-clean-sweep-v25';
+const CACHE_NAME = 'bonita-clean-sweep-v6';
 
 const APP_SHELL = [
   './',
@@ -10,7 +10,8 @@ const APP_SHELL = [
   './manifest.json',
   './owner.jpg',
   './bonya.png',
-  './vacuum.png'
+  './vacuum.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

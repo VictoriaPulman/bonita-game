@@ -1,6 +1,6 @@
 {
   "name": "Bonita: Clean Sweep",
-  "short_name": "Bonita",
+  "short_name": "Bonita: Clean Sweep",
   "description": "Спаси Боню от роботов-пылесосов и наведи чистоту в доме.",
   "lang": "ru",
   "start_url": "./index.html",
@@ -11,13 +11,13 @@
   "theme_color": "#EC6091",
   "icons": [
     {
-      "src": "./bonya.png",
+      "src": "./icon-512.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./bonya.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
