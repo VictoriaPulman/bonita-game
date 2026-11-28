@@ -4,7 +4,7 @@
 
 **Уютная браузерная мини-игра и PWA-приложение про отважного йорка Бониту и 4 неутомимых робота-пылесоса.**  
 
-[!Играть онлайн](https://victoriapulman.github.io/bonita-game/)  !PWA Ready  !Pure JS  
+[![Играть онлайн](https://img.shields.io/badge/Играть_онлайн-EC6091?style=for-the-badge)](https://victoriapulman.github.io/bonita-game/)  ![PWA Ready](https://img.shields.io/badge/PWA-Устанавливается_как_приложение-9E9E9E?style=for-the-badge) ![Pure JS](https://img.shields.io/badge/HTML_CSS_JS-Без_зависимостей-F8D7E3?style=for-the-badge)
   
 
 ---
