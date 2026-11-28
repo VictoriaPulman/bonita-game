@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EC6091">
+  <meta name="description" content="Bonita: Clean Sweep — спаси Боню от роботов-пылесосов и наведи порядок в доме.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bonita">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./bonya.png">
+  <link rel="icon" type="image/png" href="./bonya.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Bonita: Clean Sweep</title>
+</head>
+<body>
+  <div class="app">
+    <div class="screen-host">
+      <!-- ==================== СТАРТОВЫЙ ЭКРАН ==================== -->
+      <section id="intro-screen" class="screen intro" aria-label="Вступительная сцена">
+        <div class="intro-card">
+          <h1 class="game-title">Bonita<span>Clean Sweep</span></h1>
+          <p class="intro-subtitle">Пылесосы идут в атаку — помоги Боне добежать до хозяйки!</p>
+
+          <div id="introStage" class="intro-stage">
+            <img id="introOwner" class="intro-owner" src="./owner.jpg" alt="Хозяйка Бони">
+            <img id="introBonya" class="intro-bonya" src="./bonya.png" alt="Боня">
+            <img id="introVacuum" class="intro-vacuum" src="./vacuum.png" alt="Робот-пылесос">
+          </div>
+
+          <button id="startBtn" class="btn btn-primary start-btn" type="button">Начать уборку</button>
+          <p class="intro-hint">Кнопка включит звук и запустит уборку</p>
+        </div>
+      </section>
+
+      <!-- ==================== ИГРОВОЙ ЭКРАН ==================== -->
+      <main id="game-screen" class="screen game hidden" aria-label="Игровое поле">
+        <header class="topbar">
+          <div id="speech" class="speech-bubble" role="status" aria-live="polite">
+            Боня, держись! Беги ко мне!
+          </div>
+
+          <div class="avatar-wrap" title="Безопасная зона — хозяйка">
+            <img id="ownerAvatar" class="owner-avatar" src="./owner.jpg" alt="Хозяйка ждёт Боню">
+          </div>
+
+          <button id="resetBtn" class="btn btn-primary reset-btn" type="button">Перепылесосить</button>
+        </header>
+
+        <section class="arena" aria-label="Доска 8 на 8">
+          <div id="board" class="board" role="grid" aria-label="Игровое поле 8 на 8"></div>
+          <div id="piecesLayer" class="pieces-layer" aria-hidden="true"></div>
+
+          <div id="end-cutscene" class="finale-scene hidden" role="dialog" aria-label="Финальная сцена" aria-live="polite" tabindex="0">
+            <div id="finaleCaption" class="finale-caption">
+              <span id="finaleCaptionText" class="finale-title-text"></span>
+              <div class="finale-actions">
+                <p id="finaleCheer" class="finale-cheer"></p>
+                <button id="finaleResetBtn" class="btn btn-primary finale-reset-btn" type="button"></button>
+              </div>
+            </div>
+            <div id="finaleRider" class="finale-rider" aria-hidden="true">
+              <div class="finale-pair">
+                <img id="finaleVacuum" class="finale-vacuum" src="./vacuum.png" alt="">
+                <img id="finaleBonya" class="finale-bonya" src="./bonya.png" alt="">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <button id="waitBtn" class="btn wait-btn" type="button" aria-label="Ждать, пропустить ход">
+          ⏳ Ждать (пропустить ход)
+        </button>
+
+        <section class="status-card" aria-label="Статистика и звание">
+          <div class="rank-row">
+            <span class="rank-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <ellipse cx="12" cy="15.2" rx="5.2" ry="4.3"></ellipse>
+                <ellipse cx="5.1" cy="9.4" rx="2" ry="2.6" transform="rotate(-18 5.1 9.4)"></ellipse>
+                <ellipse cx="9.4" cy="5.9" rx="2" ry="2.7" transform="rotate(-6 9.4 5.9)"></ellipse>
+                <ellipse cx="14.6" cy="5.9" rx="2" ry="2.7" transform="rotate(6 14.6 5.9)"></ellipse>
+                <ellipse cx="18.9" cy="9.4" rx="2" ry="2.6" transform="rotate(18 18.9 9.4)"></ellipse>
+              </svg>
+            </span>
+            <strong id="rankName" class="rank-name">Новичок на коврике</strong>
+            <button id="ranksHelpBtn" class="ranks-help" type="button" aria-label="Все звания" aria-expanded="false" aria-controls="ranksHelp" title="Все звания">?</button>
+          </div>
+
+          <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+
+          <div id="scoreLine" class="score-line">Побед: 0 из 0 (0%)</div>
+          <div id="nextRankHint" class="next-rank-hint">До следующего звания: играй и побеждай!</div>
+
+          <div id="ranksHelp" class="ranks-help-panel" aria-hidden="true"></div>
+
+          <button id="resetStatsBtn" class="reset-stats" type="button">Сбросить статистику</button>
+        </section>
+
+        <p class="game-hint">Боня ходит по диагонали в любую сторону · пылесосы — тоже по диагонали · нажми на подсвеченную клетку</p>
+      </main>
+    </div>
+
+    <div id="rankToast" class="rank-toast" role="alertdialog" aria-live="assertive" aria-atomic="true"></div>
+
+    <footer class="site-footer">
+      Автор: <a href="https://github.com/VictoriaPulman" target="_blank" rel="noopener noreferrer">Victoria Pulman</a> · Ни один йорк при уборке не пострадал 🐾
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

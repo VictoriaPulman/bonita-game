@@ -1,0 +1,983 @@
+/* ============================================================
+   Bonita: Clean Sweep — розовый / белый / серый
+   Один экран по центру, без двухколоночных сеток
+   ============================================================ */
+
+:root {
+  --pink: #EC6091;
+  --pink-dark: #D6487A;
+  --pink-soft: #FCE4EC;
+  --white: #FFFFFF;
+  --bg-top: #FAFAFA;
+  --bg-bottom: #F2F2F2;
+  --gray-board: #9E9E9E;
+  --gray-text: #4A4A4A;
+  --gray-muted: #8C8C8C;
+  --gray-soft: #9E9E9E;
+  --dust-light: #D6D6D6;
+  --dust-dark: #616161;
+  --border: #F0C6D6;
+  --shadow: rgba(0, 0, 0, 0.06);
+  --arena-pad: 5px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background-color: var(--bg-top);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23E8E8E8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.45'%3E%3Cpath d='M28 78c0-8 6-14 14-14h86c8 0 14 6 14 14v34H28z'/%3E%3Cpath d='M28 96h114M42 78v34M128 78v34'/%3E%3Crect x='58' y='82' width='32' height='22' rx='6'/%3E%3Crect x='94' y='82' width='32' height='22' rx='6'/%3E%3Cpath d='M36 112v12M134 112v12'/%3E%3Cpath d='M210 116h34l-5 28h-24z'/%3E%3Cpath d='M227 116c-2-18-14-28-24-30 1 16 9 26 24 30z'/%3E%3Cpath d='M227 116c2-20 12-30 24-32-2 17-10 27-24 32z'/%3E%3Cpath d='M227 116V82'/%3E%3Cpath d='M276 40h34l8 30h-50z'/%3E%3Cpath d='M293 70v72M277 142h32'/%3E%3Cpath d='M264 52l-8-6M322 52l8-6'/%3E%3Cellipse cx='164' cy='220' rx='74' ry='26'/%3E%3Cellipse cx='164' cy='220' rx='58' ry='17' stroke-dasharray='3 7'/%3E%3Cpath d='M36 226c0 12 10 20 22 20s22-8 22-20z'/%3E%3Cpath d='M48 246h20M58 246v8'/%3E%3Cpath d='M104 276c-6-6-14-2-12 6-2 8 6 12 12 6h48c6 6 14 2 12-6 2-8-6-12-12-6z'/%3E%3Cg fill='%23E8E8E8' stroke='none' opacity='0.7'%3E%3Cellipse cx='252' cy='250' rx='9' ry='7'/%3E%3Ccircle cx='238' cy='238' r='3.2'/%3E%3Ccircle cx='248' cy='233' r='3.2'/%3E%3Ccircle cx='259' cy='233' r='3.2'/%3E%3Ccircle cx='269' cy='239' r='3.2'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23F8D7E3' stroke-width='2' stroke-linecap='round' opacity='0.55'%3E%3Cpath d='M22 160c10-8 20-8 30 0M22 172c10-8 20-8 30 0'/%3E%3Cpath d='M196 292h28M204 300h20'/%3E%3Ccircle cx='286' cy='196' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  color: var(--gray-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; }
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   Один центрированный экран + всегда видимый футер
+   ============================================================ */
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2.5vw, 24px);
+}
+
+.screen-host {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+}
+
+.screen {
+  width: min(460px, 94vw);
+  margin: auto;
+}
+
+/* ============================================================
+   Кнопки
+   ============================================================ */
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+.btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.btn-primary {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(236, 96, 145, 0.28);
+}
+
+.btn-primary:hover { background: var(--pink-dark); }
+
+.btn:disabled { opacity: 0.65; cursor: default; }
+
+/* ============================================================
+   Стартовый экран
+   ============================================================ */
+
+.intro-card {
+  position: relative;
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: clamp(20px, 5vw, 30px);
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.025),
+    0 12px 32px rgba(0, 0, 0, 0.06),
+    0 24px 60px rgba(236, 96, 145, 0.07);
+}
+
+.intro-card::before {
+  content: "♥";
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--pink);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.game-title {
+  margin: 0;
+  font-size: clamp(34px, 8.5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--gray-text);
+}
+
+.game-title span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.52em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.intro-subtitle {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gray-muted);
+}
+
+.intro-stage {
+  position: relative;
+  width: min(72vw, 260px);
+  aspect-ratio: 1 / 1;
+  margin: 20px auto 22px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 26px var(--shadow);
+  transform-origin: center center;
+  transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.95s ease, box-shadow 0.95s ease;
+}
+
+.intro-owner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  transition: border-radius 0.95s ease;
+}
+
+.intro-bonya,
+.intro-vacuum {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+  will-change: transform, bottom, left;
+}
+
+.intro-bonya {
+  width: 42%;
+  height: 42%;
+  left: 18%;
+  bottom: -45%;
+  transform: scaleX(1);
+}
+
+.intro-vacuum {
+  width: 38%;
+  height: 38%;
+  top: 54%;
+  left: 118%;
+  transform: translateX(0);
+}
+
+.intro.run .intro-bonya { animation: bonya-run-in 0.95s cubic-bezier(0.2, 0.8, 0.25, 1) forwards; }
+.intro.run .intro-vacuum { animation: vacuum-drive-in 1.1s 0.25s cubic-bezier(0.25, 0.7, 0.25, 1) forwards; }
+.intro.flee .intro-bonya { animation: bonya-flee 0.7s ease-in forwards; }
+.intro.flee .intro-vacuum { animation: vacuum-slow 0.7s ease-out forwards; }
+
+.intro.zoom .intro-stage {
+  transform: scale(0.32) translateY(-6vh);
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(236, 96, 145, 0.3);
+}
+
+.intro.zoom .intro-owner { border-radius: 50%; }
+.intro.zoom .intro-vacuum { opacity: 0; transition: opacity 0.45s ease; }
+
+.start-btn { width: 100%; }
+
+.intro-hint { margin: 11px 0 0; font-size: 11.5px; color: var(--gray-muted); }
+
+@keyframes bonya-run-in {
+  0%   { bottom: -45%; transform: translateX(0) scaleX(1); }
+  25%  { bottom: -20%; transform: translateX(7px) translateY(-4px) scaleX(1); }
+  50%  { bottom: -5%;  transform: translateX(-5px) translateY(-8px) scaleX(1); }
+  75%  { bottom: 2%;   transform: translateX(6px) translateY(-4px) scaleX(1); }
+  100% { bottom: 7%;   transform: translateX(0) scaleX(1); }
+}
+
+@keyframes vacuum-drive-in {
+  from { left: 118%; transform: translateX(0); }
+  to   { left: 52%;  transform: translateX(-12px); }
+}
+
+@keyframes bonya-flee {
+  from { bottom: 7%; transform: translateX(0) scaleX(-1); }
+  to   { bottom: 7%; transform: translateX(-135%) scaleX(-1); }
+}
+
+@keyframes vacuum-slow {
+  from { left: 52%; transform: translateX(0); }
+  to   { left: 46%; transform: translateX(-8px); }
+}
+
+/* ============================================================
+   Игровой экран
+   ============================================================ */
+
+.game.appearing .owner-avatar { animation: avatar-land 0.55s ease-out both; }
+.game.appearing .arena { animation: board-in 0.55s 0.06s ease-out both; }
+
+@keyframes avatar-land {
+  from { transform: scale(2.4); }
+  to   { transform: scale(1); }
+}
+
+@keyframes board-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- верхняя панель: облачко слева, аватар по центру, кнопка справа --- */
+
+.topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.speech-bubble {
+  position: relative;
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 9px 11px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.025),
+    0 6px 18px rgba(0, 0, 0, 0.06),
+    inset 0 2px 0 var(--pink-soft);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--gray-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.speech-bubble::before,
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.speech-bubble::before {
+  bottom: -16px;
+  border-width: 8px 8px 0 8px;
+  border-color: var(--border) transparent transparent transparent;
+}
+
+.speech-bubble::after {
+  bottom: -14px;
+  border-width: 7px 7px 0 7px;
+  border-color: var(--white) transparent transparent transparent;
+}
+
+.avatar-wrap {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  padding: 2px;
+  background: var(--white);
+  border: 3px solid var(--pink);
+  border-radius: 50%;
+  box-shadow: 0 5px 16px rgba(236, 96, 145, 0.22);
+}
+
+.owner-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.reset-btn { white-space: nowrap; padding: 9px 11px; font-size: 12px; }
+
+/* --- доска --- */
+
+.arena {
+  position: relative;
+  width: 100%;
+  padding: var(--arena-pad);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.025),
+    0 10px 28px rgba(0, 0, 0, 0.06),
+    0 18px 44px rgba(236, 96, 145, 0.06);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cell {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  cursor: default;
+  outline: none;
+}
+
+.cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.cell.light { background: var(--white); }
+.cell.light::after { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.028); }
+.cell.dark { background: var(--gray-board); }
+
+/* Зона хозяйки / финиш — верхний ряд доски */
+.cell.finish-row::after {
+  box-shadow: inset 0 3px 0 var(--pink), inset 0 0 14px rgba(236, 96, 145, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.cell.light.finish-row::after {
+  box-shadow: inset 0 3px 0 var(--pink), inset 0 0 14px rgba(236, 96, 145, 0.18),
+    inset 0 0 0 1px rgba(236, 96, 145, 0.2);
+}
+
+.finish-badge {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(10px, 2.8vw, 14px);
+  line-height: 1;
+  color: var(--pink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.finish-badge::after {
+  content: "⌂";
+  font-size: 0.85em;
+  margin-left: 2px;
+  opacity: 0.85;
+}
+
+.cell.available {
+  background: var(--pink-soft);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--pink);
+}
+
+.cell.available::after { box-shadow: none; }
+
+.cell.available.finish-row::after {
+  box-shadow: inset 0 0 0 2px var(--pink), inset 0 3px 0 var(--pink-dark);
+}
+
+.cell.available::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--pink);
+  transform: translate(-50%, -50%);
+  animation: dot-pulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cell:focus-visible { box-shadow: inset 0 0 0 3px var(--pink-dark); }
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.85); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* --- пыль --- */
+
+.dust {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.dust.cleaned { opacity: 0; transform: scale(0.65); }
+
+.dust i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--dust-light);
+}
+
+/* --- фишки --- */
+
+.pieces-layer {
+  position: absolute;
+  inset: var(--arena-pad);
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.piece {
+  --col: 0;
+  --row: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transform: translate(calc(var(--col) * 100%), calc(var(--row) * 100%));
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.3, 1);
+  will-change: transform;
+}
+
+.piece img {
+  display: block;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.22));
+}
+
+.piece-img.facing-left {
+  transform: scaleX(-1);
+}
+
+.pieces-layer.no-transition .piece,
+.pieces-layer.no-transition .piece img { transition: none !important; }
+
+.piece.bonya img { filter: drop-shadow(0 3px 4px rgba(236, 96, 145, 0.45)); }
+
+.piece.bonya.caught img { animation: bonya-caught 0.6s ease-in forwards; }
+
+@keyframes bonya-caught {
+  from { transform: scaleX(-1) translateX(0); opacity: 1; }
+  to   { transform: scaleX(-1) translateX(-140%) translateY(30%); opacity: 0; }
+}
+
+/* ============================================================
+   Карточка статистики
+   ============================================================ */
+
+.status-card {
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.025),
+    0 8px 24px rgba(0, 0, 0, 0.06),
+    0 16px 40px rgba(236, 96, 145, 0.06);
+  text-align: center;
+  overflow: hidden;
+}
+
+.status-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink) 0%, var(--pink-soft) 50%, var(--pink) 100%);
+  opacity: 0.75;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rank-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+
+.rank-name { font-size: 16px; color: var(--gray-text); }
+
+.ranks-help {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--pink);
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ranks-help:hover { background: var(--pink); color: var(--white); }
+.ranks-help:active { transform: scale(0.92); }
+
+.progress-track {
+  height: 8px;
+  margin: 11px 0 8px;
+  border-radius: 999px;
+  background: #EDEDED;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pink) 0%, #F6A9C6 100%);
+  box-shadow: 0 0 8px rgba(236, 96, 145, 0.35);
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.score-line { font-weight: 700; font-size: 14px; color: var(--pink-dark); }
+
+.next-rank-hint {
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--gray-muted);
+}
+
+.ranks-help-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.3s ease;
+}
+
+.ranks-help-panel.open {
+  max-height: 420px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--gray-muted);
+}
+
+.rank-item + .rank-item { margin-top: 3px; }
+
+.rank-item.current {
+  background: var(--pink-soft);
+  color: var(--pink-dark);
+  font-weight: 700;
+}
+
+.rank-item .mark { width: 14px; flex-shrink: 0; text-align: center; }
+
+.reset-stats {
+  margin-top: 10px;
+  padding: 6px 16px;
+  border: 1px solid #E0E0E0;
+  background: #FAFAFA;
+  color: #757575;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.reset-stats:hover {
+  border-color: #EC6091;
+  color: #EC6091;
+  background: #FFF5F8;
+}
+
+.reset-stats:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* Кнопка пропуска хода — между доской и статистикой */
+.wait-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--pink);
+  background: var(--white);
+  color: var(--pink);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(236, 96, 145, 0.08);
+}
+
+.wait-btn:hover:not(:disabled) { background: #FCE4EC; }
+
+.wait-btn:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+
+.wait-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.wait-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.game-hint {
+  width: 100%;
+  margin: 11px auto 0;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--gray-muted);
+}
+
+/* ============================================================
+   Финальные кат-сцены — локально поверх игрового поля
+   ============================================================ */
+
+.finale-scene {
+  display: block; /* #end-cutscene видна и в победе, и в поражении */
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Победная и проигрышная сцены делят одну раскладку; .hidden перекрывает через !important. */
+.finale-scene.win,
+.finale-scene.lose {
+  display: block;
+}
+
+.finale-scene:focus { outline: none; }
+.finale-scene:focus-visible { outline: 3px solid var(--pink); outline-offset: -3px; }
+
+.finale-caption {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 360px);
+  margin: 0;
+  padding: 10px 14px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--pink);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--pink-dark);
+  font-size: clamp(12px, 3vw, 16px);
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(236, 96, 145, 0.18);
+}
+
+.finale-title-text {
+  display: block;
+  font-weight: 900;
+}
+
+/* Кнопка и подбадривание появляются только после проезда. */
+.finale-actions {
+  display: none;
+  margin-top: 8px;
+}
+
+.finale-cheer {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gray-muted);
+}
+
+.finale-reset-btn {
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+}
+
+.finale-rider {
+  position: absolute;
+  z-index: 3; /* персонажи проезжают поверх плашки */
+  top: 50%;
+  left: -45%;
+  width: min(38%, 160px);
+  height: min(38%, 160px);
+  transform: translateY(-50%);
+  will-change: left, transform;
+}
+
+/* Общая обёртка пары: у поражения сохраняет размеры гонки, у победы — 180×200. */
+.finale-pair {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.finale-vacuum,
+.finale-bonya {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+}
+
+/* Победа: тот же контейнер и тот же проезд, но Боня стоит верхом. */
+.finale-scene.win .finale-rider {
+  width: 180px;
+  height: 200px;
+}
+
+.finale-scene.win .finale-pair {
+  width: 180px;
+  height: 200px;
+}
+
+.finale-scene.win .finale-vacuum {
+  left: 0;
+  bottom: 0;
+  width: 180px;
+  height: 110px;
+  transform: scaleX(-1);
+}
+
+.finale-scene.win .finale-bonya {
+  bottom: 72px;
+  left: 32px;
+  width: 116px;
+  height: 116px;
+  transform: none;
+  animation: none; /* никакого bonyaScramble — едем спокойно и гордо */
+}
+
+/* Поражение: контейнер в 2 раза крупнее, проценты внутри сохраняют дистанцию. */
+.finale-scene.lose .finale-rider {
+  width: min(74%, 310px);
+  height: min(74%, 310px);
+}
+
+/* Поражение: слева направо — сначала Боня, за ней впритык пылесос. */
+.finale-scene.lose .finale-vacuum {
+  left: 0;
+  top: 50%;
+  width: 54%;
+  height: 54%;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.finale-scene.lose .finale-bonya {
+  left: 48%;
+  top: 23%; /* центр при высоте 54%: 23% + 27% = 50% */
+  width: 54%;
+  height: 54%;
+  /* Быстрая смена зеркала создаёт эффект перебирания лапками. */
+  animation: bonyaScramble 0.25s steps(1) infinite;
+}
+
+/* Единая кат-сцена: победа едет 4.8s, поражение — 4.5s. */
+.finale-scene.win.run .finale-rider {
+  animation: finaleRideAcross 4.8s ease-in-out forwards;
+}
+
+.finale-scene.lose.run .finale-rider {
+  animation: finaleRideAcross 4.5s ease-in-out forwards;
+}
+
+/* После проезда убираем только персонажей — плашка остаётся на доске. */
+.finale-scene.done {
+  pointer-events: auto; /* плашка и кнопка становятся кликабельными */
+}
+
+.finale-scene.done .finale-rider {
+  display: none;
+}
+
+.finale-scene.done .finale-actions {
+  display: block;
+}
+
+.finale-scene.done .finale-caption {
+  cursor: pointer;
+}
+
+@keyframes finaleRideAcross {
+  from { left: -80%; transform: translateY(-50%); }
+  to   { left: 105%; transform: translateY(-50%); }
+}
+
+@keyframes bonyaScramble {
+  0%, 49% { transform: scaleX(1); }
+  50%, 100% { transform: scaleX(-1); }
+}
+
+/* ============================================================
+   Баннеры ранга
+   ============================================================ */
+
+.rank-toast {
+  position: fixed;
+  z-index: 10000;
+  top: 20px;
+  left: 50%;
+  width: max-content;
+  max-width: min(94vw, 440px);
+  padding: 14px 18px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 14% 24%, rgba(255, 255, 255, 0.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 72%, rgba(255, 255, 255, 0.4) 0 2px, transparent 3px),
+    linear-gradient(135deg, #EC6091 0%, #F28FB5 45%, #FFC94A 100%);
+  border: 1px solid var(--white);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(236, 96, 145, 0.36);
+  opacity: 0;
+  transform: translate(-50%, -160%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.35s ease;
+  pointer-events: none;
+  cursor: default;
+}
+
+.rank-toast.show {
+  opacity: 1;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.rank-toast.downgrade {
+  background: #4A4A4A;
+  border: 2px solid var(--pink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================================
+   Футер — виден всегда
+   ============================================================ */
+
+.site-footer {
+  width: min(460px, 94vw);
+  margin: 12px auto 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #757575;
+}
+
+.site-footer a {
+  color: var(--pink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover { color: var(--pink-dark); text-decoration: underline; }
+.site-footer a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 2px; }
+
+/* ============================================================
+   Мобильные экраны (до 500px)
+   ============================================================ */
+
+@media (max-width: 500px) {
+  .app { padding: 8px; }
+
+  .screen { width: 94vw; }
+
+  .intro-card { padding: 18px 16px; border-radius: 22px; }
+  .intro-stage { width: min(68vw, 230px); margin: 16px auto 18px; }
+
+  .topbar { gap: 6px; margin-bottom: 10px; }
+
+  .speech-bubble {
+    min-height: 52px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    border-radius: 13px;
+  }
+
+  .avatar-wrap { width: 46px; height: 46px; border-width: 2px; padding: 2px; }
+  .reset-btn { padding: 8px 8px; font-size: 11px; }
+
+  :root { --arena-pad: 4px; }
+
+  .arena { border-radius: 14px; }
+  .status-card { margin-top: 11px; padding: 11px 10px; border-radius: 15px; }
+  .rank-name { font-size: 14px; }
+  .score-line { font-size: 13px; }
+  .next-rank-hint { font-size: 11px; }
+  .game-hint { font-size: 10px; }
+  .site-footer { margin-top: 10px; font-size: 11.5px; }
+  .rank-toast { top: 20px; font-size: 12px; padding: 11px 13px; }
+}

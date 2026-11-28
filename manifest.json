@@ -1,0 +1,26 @@
+{
+  "name": "Bonita: Clean Sweep",
+  "short_name": "Bonita",
+  "description": "Спаси Боню от роботов-пылесосов и наведи чистоту в доме.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAFAFA",
+  "theme_color": "#EC6091",
+  "icons": [
+    {
+      "src": "./bonya.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./bonya.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
